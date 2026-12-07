@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Членикс активейт</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:#fff}
+body{font-family:Arial,Helvetica,sans-serif}
+#scene{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,3vh,28px);padding:20px}
+#gif{display:block;width:min(34vmin,300px);height:min(34vmin,300px);object-fit:contain;image-rendering:pixelated}
+h1{margin:0;text-align:center;font-size:clamp(25px,5vw,48px);font-weight:900;letter-spacing:.04em;text-transform:uppercase;text-shadow:0 0 18px rgba(255,255,255,.25)}
+#musicButton{border:1px solid #fff;background:#fff;color:#000;border-radius:999px;padding:13px 22px;font-size:14px;font-weight:800;letter-spacing:.04em;cursor:pointer}
+#musicButton:active{transform:scale(.97)}
+#status{font-size:12px;color:#aaa;text-align:center;min-height:14px}
+@media(max-width:480px){#gif{width:min(52vmin,260px);height:min(52vmin,260px)}}
+</style>
+</head>
+<body>
+<main id="scene">
+  <video id="gif" autoplay muted loop playsinline preload="auto">
+    <source src="toha.mp4" type="video/mp4">
+  </video>
+  <h1>Членикс активейт</h1>
+  <button id="musicButton" type="button">ВКЛЮЧИТЬ МУЗЫКУ</button>
+  <div id="status">Если звук не запустился автоматически — нажми кнопку</div>
+</main>
+<audio id="music" preload="auto" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+<script>
+const music=document.getElementById('music');
+const button=document.getElementById('musicButton');
+const status=document.getElementById('status');
+
+async function startMusic(){
+  try{
+    await music.play();
+    button.textContent='ОСТАНОВИТЬ МУЗЫКУ';
+    status.textContent='Музыка играет';
+  }catch(error){
+    status.textContent='Браузер заблокировал автозапуск — нажми кнопку ещё раз';
+  }
+}
+button.addEventListener('click',async()=>{
+  if(music.paused){
+    await startMusic();
+  }else{
+    music.pause();
+    button.textContent='ВКЛЮЧИТЬ МУЗЫКУ';
+    status.textContent='Музыка на паузе';
+  }
+});
+// Пробуем запустить при открытии страницы. Если браузер запрещает автозвук,
+// посетителю останется нажать кнопку.
+window.addEventListener('load',startMusic);
+</script>
+</body>
+</html>
